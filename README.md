@@ -1,25 +1,43 @@
-# portfolio
+# Portfólio Pessoal — Páblio Sousa
 
-Portfólio pessoal de Eduardo Toste, feito com [Astro](https://astro.build) e publicado em https://eduardo-toste.github.io/portfolio/.
+Portfólio pessoal e profissional de Páblio de Sousa Lourenço, construído com [Astro](https://astro.build) e publicado via GitHub Pages em:
+👉 **[https://pablio-sousadev.github.io/portfolio/](https://pablio-sousadev.github.io/portfolio/)**
+
+---
+
+## 🚀 Como rodar localmente
 
 ```sh
+# Instalar dependências
 npm install
-npm run dev      # http://localhost:4321/portfolio/
-npm run build    # gera dist/
-npm run deploy   # publica no GitHub Pages
+
+# Rodar servidor de desenvolvimento (http://localhost:4321/portfolio/)
+npm run dev
+
+# Gerar build estático de produção (em dist/)
+npm run build
+
+# Pré-visualizar o build localmente
+npm run preview
 ```
 
-## Estrutura
+---
 
-- `src/pages/index.astro`: marcação da página (textos em PT; o script troca para EN).
-- `src/layouts/Base.astro`: `<head>` com SEO e a Content Security Policy.
-- `src/styles/global.css`: tokens de cor, tipografia e animações.
-- `src/scripts/main.js`: textos PT/EN, projetos, trajetória e o motor de células (gráfico do nome e ícones em pixel art).
-- `src/scripts/github.js`: dados ao vivo do GitHub (perfil, repositórios e calendário de contribuições), validados e em cache por 30 min.
-- `public/`: favicon.
+## 🧱 Estrutura do Projeto
 
-## Deploy
+- `src/pages/index.astro`: Estrutura semântica principal e seções (Hero, Stack, Projetos, GitHub, Trajetória e Contato).
+- `src/layouts/Base.astro`: Configurações de `<head>`, metadados OpenGraph/SEO, fontes e Content Security Policy (CSP).
+- `src/styles/global.css`: Tokens de design, tema escuro, tipografia e animações de interface.
+- `src/scripts/main.js`: Dicionários de tradução (PT/EN), motor de canvas com desenho bitmap (`PABLIO SOUSA`), projetos e histórico profissional.
+- `src/scripts/github.js`: Integração com a API pública do GitHub (`pablio-sousadev`) com cache local para commits, streak e repositórios.
+- `public/`: Favicon pixel art e assets estáticos.
+- `.github/workflows/deploy.yml`: Automação de CI/CD para deploy no GitHub Pages via GitHub Actions.
 
-`npm run deploy` gera o site e envia `dist/` para o branch `gh-pages`, que o GitHub Pages publica
-(Settings → Pages → Deploy from a branch → `gh-pages` / root). O `main` guarda só o código-fonte.
-Se mudar o domínio ou o nome do repositório, ajuste `site` e `base` em `astro.config.mjs`.
+---
+
+## 📦 Deploy no GitHub Pages
+
+O deploy é executado automaticamente a cada push na branch `main` pelo GitHub Actions:
+1. No repositório do GitHub, vá em **Settings → Pages**.
+2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
+3. O workflow `.github/workflows/deploy.yml` fará o build do Astro e a publicação no endereço `https://pablio-sousadev.github.io/portfolio/`.
