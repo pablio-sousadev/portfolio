@@ -8,108 +8,109 @@ import { loadGitHub } from './github.js';
   const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
 
   /* ================= content ================= */
-  const GH_USER = 'eduardo-toste';
+  const GH_USER = 'pablio-sousadev';
   const T = {
     pt: {
       'nav.stack':'Stack','nav.proj':'Projetos','nav.gh':'GitHub','nav.traj':'Trajetória','nav.contact':'Contato',
       'nav.projl':'projetos','nav.trajl':'trajetória','nav.contactl':'contato',
       'graph.head':n => `<b>${n}</b> contribuições no último ano`,'graph.less':'Menos','graph.more':'Mais',
       'graph.hint':'passe o mouse para commitar · clique no gráfico para um novo commit','graph.hintTouch':'toque no gráfico para um novo commit','graph.scroll':'role para explorar ↓',
-      'role':[['Engenheiro'],['de'],['Software.','acc']],
-      'hero.lead':'Engenheiro de Software que gosta de pensar o sistema inteiro: arquitetura, APIs, nuvem e qualidade. Hoje exploro como levar IA generativa para produtos e para o próprio jeito de construir software, com LLMs, agentes e automação.',
+      'role':[['Desenvolvedor'],['de'],['Software.','acc']],
+      'hero.lead':'Estudante de Análise e Desenvolvimento de Sistemas na UCB e Estagiário de TI no Ministério da Gestão e Inovação (MGI). Focado em desenvolvimento backend, integrações com APIs e soluções práticas com IA.',
       'hero.cta2':'Ver projetos',
-      'hs.years':'anos de experiência em tecnologia','hs.repos':'repositórios públicos no GitHub','hs.commits':'contribuições no último ano','hs.effort':'menos esforço para criar testes no framework que projetei',
-      'cm.stack':'software, cloud e IA','cm.proj':'3 projetos em destaque','cm.gh':n => n > 0 ? `sequência de ${n} ${n === 1 ? 'dia' : 'dias'}` : 'sincronizado com o GitHub','cm.traj':'experiência + formação','cm.contact':'aguardando seu merge',
-      'stack.title':'Com o que eu trabalho','stack.lead':'Engenharia de software de ponta a ponta: arquitetura, APIs, dados, nuvem e testes, com IA entrando cada vez mais no meio do caminho.',
+      'hs.years':'ano de vivência prática em TI & IA','hs.repos':'repositórios públicos no GitHub','hs.commits':'contribuições no último ano','hs.effort':'foco em código limpo, testes e usabilidade',
+      'cm.stack':'backend, web e IA','cm.proj':'3 projetos em destaque','cm.gh':n => n > 0 ? `sequência de ${n} ${n === 1 ? 'dia' : 'dias'}` : 'sincronizado com o GitHub','cm.traj':'experiência + formação','cm.contact':'aguardando seu contato',
+      'stack.title':'Com o que eu trabalho','stack.lead':'Desenvolvimento de software focado em APIs, dados e soluções web, integrando IA generativa e boas práticas.',
       'proj.title':'Coisas que eu construí',
-      'proj.arch':'arquitetura','proj.res':'destaques','proj.code':'Código da API','proj.ui':'Código do front-end','proj.live':'Ver ao vivo',
+      'proj.arch':'arquitetura','proj.res':'destaques','proj.code':'Código do projeto','proj.ui':'Interface web','proj.live':'Ver ao vivo',
       'proj.updated':d => `atualizado ${d}`,'proj.stars':n => `${n} ★`,
       'gh.title':'Atividade no GitHub','gh.total':'contribuições no último ano',
       'gh.loading':'carregando dados do GitHub…','gh.live':'dados reais · API do GitHub','gh.error':'não foi possível carregar o GitHub agora · tente recarregar',
       'gh.cell':n => `${n} ${n === 1 ? 'contribuição' : 'contribuições'}`,'gh.days':'dias ativos','gh.streak':'sequência atual','gh.best':'maior sequência','gh.top':'melhor dia','gh.today':'hoje ▢',
       'gh.repos':'repositórios atualizados recentemente','gh.all':'Ver todos no GitHub ↗',
       'traj.title':'Experiência e formação','traj.now':'atual',
-      'contact.title':'Vamos conversar?','contact.lead':'Quer falar sobre backend, Java ou algum projeto? Me chame no LinkedIn. Falo inglês em nível avançado (C1).',
-      'footer':'Feito com Astro e muitos commits.',
-      'a.nav':'Seções','a.lang':'Idioma','a.proj':'Projetos','a.heat':'Mapa de contribuições do último ano','a.name':'Eduardo Toste escrito com quadrados do gráfico de contribuições'
+      'contact.title':'Vamos conversar?','contact.lead':'Quer conversar sobre desenvolvimento, oportunidades ou projetos? Me chame no LinkedIn ou envie uma mensagem.',
+      'footer':'Feito com Astro e commits reais no GitHub.',
+      'a.nav':'Seções','a.lang':'Idioma','a.proj':'Projetos','a.heat':'Mapa de contribuições do último ano','a.name':'Páblio Sousa escrito com quadrados do gráfico de contribuições'
     },
     en: {
       'nav.stack':'Stack','nav.proj':'Projects','nav.gh':'GitHub','nav.traj':'Journey','nav.contact':'Contact',
       'nav.projl':'projects','nav.trajl':'journey','nav.contactl':'contact',
       'graph.head':n => `<b>${n}</b> contributions in the last year`,'graph.less':'Less','graph.more':'More',
       'graph.hint':'hover to commit · click the graph for a new commit','graph.hintTouch':'tap the graph for a new commit','graph.scroll':'scroll to explore ↓',
-      'role':[['Software'],['Engineer.','acc']],
-      'hero.lead':'Software engineer who likes thinking about the whole system: architecture, APIs, cloud and quality. These days I explore how to bring generative AI into products and into the way software gets built, with LLMs, agents and automation.',
+      'role':[['Software'],['Developer.','acc']],
+      'hero.lead':'Systems Analysis student at UCB and IT Intern at the Ministry of Management and Innovation (MGI). Focused on backend development, API integrations and practical AI solutions.',
       'hero.cta2':'See projects',
-      'hs.years':'years of experience in tech','hs.repos':'public repositories on GitHub','hs.commits':'contributions in the last year','hs.effort':'less effort to write tests with the framework I designed',
-      'cm.stack':'software, cloud and AI','cm.proj':'3 featured projects','cm.gh':n => n > 0 ? `${n}-day streak` : 'synced with GitHub','cm.traj':'experience + education','cm.contact':'waiting for your merge',
-      'stack.title':'What I work with','stack.lead':'End-to-end software engineering: architecture, APIs, data, cloud and testing, with AI increasingly part of the path.',
+      'hs.years':'year of hands-on IT & AI experience','hs.repos':'public repositories on GitHub','hs.commits':'contributions in the last year','hs.effort':'focus on clean code, testing and usability',
+      'cm.stack':'backend, web and AI','cm.proj':'3 featured projects','cm.gh':n => n > 0 ? `${n}-day streak` : 'synced with GitHub','cm.traj':'experience + education','cm.contact':'waiting for your message',
+      'stack.title':'What I work with','stack.lead':'Software development focused on APIs, data and web solutions, combining generative AI and engineering best practices.',
       'proj.title':'Things I’ve built',
-      'proj.arch':'architecture','proj.res':'highlights','proj.code':'API code','proj.ui':'Front-end code','proj.live':'Live demo',
+      'proj.arch':'architecture','proj.res':'highlights','proj.code':'Project code','proj.ui':'Web interface','proj.live':'Live demo',
       'proj.updated':d => `updated ${d}`,'proj.stars':n => `${n} ★`,
       'gh.title':'GitHub activity','gh.total':'contributions in the last year',
       'gh.loading':'loading GitHub data…','gh.live':'live data · GitHub API','gh.error':'couldn’t load GitHub right now · try reloading',
       'gh.cell':n => `${n} ${n === 1 ? 'contribution' : 'contributions'}`,'gh.days':'active days','gh.streak':'current streak','gh.best':'longest streak','gh.top':'best day','gh.today':'today ▢',
       'gh.repos':'recently updated repositories','gh.all':'See all on GitHub ↗',
       'traj.title':'Experience & education','traj.now':'current',
-      'contact.title':'Let’s talk','contact.lead':'Want to talk about backend, Java or a project? Reach out on LinkedIn. My English is advanced (C1).',
-      'footer':'Built with Astro and a lot of commits.',
-      'a.nav':'Sections','a.lang':'Language','a.proj':'Projects','a.heat':'Contribution map for the last year','a.name':'Eduardo Toste written with contribution graph squares'
+      'contact.title':'Let’s talk','contact.lead':'Want to discuss software development, opportunities or projects? Reach out on LinkedIn or drop a message.',
+      'footer':'Built with Astro and real commits on GitHub.',
+      'a.nav':'Sections','a.lang':'Language','a.proj':'Projects','a.heat':'Contribution map for the last year','a.name':'Páblio Sousa written with contribution graph squares'
     }
   };
   const STACK = [
-    { name:'Backend', desc:{pt:'APIs REST seguras, escaláveis e fáceis de manter.',en:'Secure, scalable and maintainable REST APIs.'},
-      items:['Java','Spring Boot','Spring Data JPA','Spring Security','Spring Cloud','Eureka','OpenFeign','Hibernate','JWT','OAuth2','OpenAPI/Swagger'] },
-    { name:{pt:'Arquitetura',en:'Architecture'}, desc:{pt:'Sistemas desacoplados, com regras de negócio isoladas da infraestrutura.',en:'Decoupled systems with business rules isolated from infrastructure.'},
-      items:{pt:['Microsserviços','Arquitetura Hexagonal','Clean Architecture','Camadas','Spring Cloud Gateway','SOLID','Clean Code'],en:['Microservices','Hexagonal Architecture','Clean Architecture','Layered','Spring Cloud Gateway','SOLID','Clean Code']} },
-    { name:{pt:'Dados e mensageria',en:'Data & messaging'}, desc:{pt:'Bancos relacionais e NoSQL, migrações versionadas e eventos assíncronos.',en:'Relational and NoSQL databases, versioned migrations and async events.'},
-      items:['PostgreSQL','MySQL','SQL Server','MongoDB','Redis','Flyway','Apache Kafka','RabbitMQ'] },
-    { name:'AWS & DevOps', desc:{pt:'Do container ao deploy automatizado, com observabilidade.',en:'From container to automated deploys, with observability.'},
-      items:['EC2','Lambda','ECS','Fargate','S3','RDS','DynamoDB','SQS','API Gateway','CloudWatch','IAM','Secrets Manager','Docker','GitHub Actions','Maven'] },
-    { name:{pt:'Testes e qualidade',en:'Testing & quality'}, desc:{pt:'Testes automatizados em todo o ciclo, da unidade à integração com containers reais.',en:'Automated tests across the cycle, from unit to integration with real containers.'},
-      items:['JUnit 5','Mockito','Testcontainers','Rest Assured','JaCoCo','TDD'] },
-    { name:{pt:'Outras linguagens',en:'Other languages'}, desc:{pt:'Para front-end, automação e scripts quando o projeto pede.',en:'For front-end, automation and scripting when the project calls for it.'},
-      items:['TypeScript','JavaScript','Python','SQL','Node.js','React'] }
+    { name:'Backend & APIs', desc:{pt:'APIs REST, lógica estruturada e suporte a integrações.',en:'REST APIs, structured business logic and integration support.'},
+      items:['Node.js','TypeScript','Fastify','Java','Python','SQL','REST APIs','Postman'] },
+    { name:{pt:'IA & Automação',en:'AI & Automation'}, desc:{pt:'Modelos generativos, curadoria de conhecimento e prevenção de alucinações.',en:'Generative models, knowledge curation and hallucination prevention.'},
+      items:{pt:['Google Gemini','Prompt Engineering','Curadoria de Chatbots','QA de LLMs','Automação Web'],en:['Google Gemini','Prompt Engineering','Chatbot Curating','LLM QA','Web Automation']} },
+    { name:{pt:'Front-end & Web',en:'Front-end & Web'}, desc:{pt:'Interfaces modernas, responsivas e alinhadas ao design.',en:'Modern, responsive interfaces faithful to design specifications.'},
+      items:['HTML5','CSS3','JavaScript','React','Vite','Bootstrap 5','Leaflet'] },
+    { name:{pt:'Banco de Dados',en:'Databases'}, desc:{pt:'Modelagem relacional, consultas SQL e serviços em nuvem.',en:'Relational modeling, SQL queries and cloud database services.'},
+      items:['PostgreSQL','Supabase','MySQL','Modelagem Relacional','Consultas SQL'] },
+    { name:{pt:'Práticas & Ferramentas',en:'Practices & Tools'}, desc:{pt:'Controle de versão, testes e metodologias ágeis.',en:'Version control, testing and agile methodologies.'},
+      items:['Git','GitHub','VS Code','Linux (Ubuntu)','Vercel','Scrum','Kanban','Documentação Técnica'] }
   ];
   const PROJECTS = [
-    { name:'Lista.ai', repo:'Lista.ai', ui:'Lista.ai-Ui', kind:{pt:'microsserviços · IA',en:'microservices · AI'},
-      desc:{pt:'Plataforma de gestão de listas de compras em microsserviços, que gera os itens automaticamente a partir de receitas usando IA.',en:'Microservices platform for managing shopping lists that generates items automatically from recipes using AI.'},
-      flow:['React + TS',{pt:'Serviços (Hexagonal)',en:'Services (Hexagonal)'},'OpenFeign · Kafka','Spring AI · GenAI','WhatsApp (Twilio)'],
-      items:{pt:['Backend em Java 21 e Spring Boot com Arquitetura Hexagonal, estruturado em microsserviços desacoplados.','Google GenAI e Spring AI geram itens a partir de receitas; comunicação síncrona via OpenFeign e assíncrona via Kafka.','Notificações via WhatsApp com Twilio e API documentada com Swagger/OpenAPI.'],
-             en:['Java 21 and Spring Boot backend with Hexagonal Architecture, split into decoupled microservices.','Google GenAI and Spring AI generate items from recipes; sync calls via OpenFeign and async via Kafka.','WhatsApp notifications through Twilio and an API documented with Swagger/OpenAPI.']},
-      tech:['Java 21','Spring Boot','Apache Kafka','Spring AI','React','TypeScript'] },
-    { name:'NextMove', repo:'NextMove', ui:'NextMoveUi', kind:{pt:'microsserviços · finanças',en:'microservices · finance'},
-      desc:{pt:'Plataforma de gestão financeira pessoal em microsserviços, com cada serviço escalando de forma independente.',en:'Personal finance platform built on microservices, with each service scaling independently.'},
-      flow:['React','API Gateway','Eureka',{pt:'Serviços Spring',en:'Spring services'},'RabbitMQ','PostgreSQL · MongoDB'],
-      items:{pt:['API Gateway e Service Registry (Eureka) permitindo escalar cada serviço de forma independente.','RabbitMQ para eventos assíncronos e OpenFeign para chamadas síncronas, com dados em PostgreSQL e MongoDB.','Notificações por e-mail, scheduler de lembretes e API documentada com Swagger/OpenAPI.'],
-             en:['API Gateway and Service Registry (Eureka) so each service scales independently.','RabbitMQ for async events and OpenFeign for sync calls, with data in PostgreSQL and MongoDB.','E-mail notifications, a reminder scheduler and an API documented with Swagger/OpenAPI.']},
-      tech:['Java 21','Spring Boot','Spring Cloud','RabbitMQ','PostgreSQL','MongoDB'] },
-    { name:'FightHub', repo:'FightHub', ui:'FightHubUi', kind:{pt:'API REST · gestão',en:'REST API · management'},
-      desc:{pt:'Sistema de gestão para academias de Jiu-Jitsu, cobrindo o ciclo completo de alunos, turmas e presenças.',en:'Management system for Jiu-Jitsu academies, covering the full lifecycle of students, classes and attendance.'},
-      flow:['React','Spring Security · JWT',{pt:'API em camadas',en:'Layered API'},'Swagger/OpenAPI'],
-      items:{pt:['Backend em Java 21 e Spring Boot com Arquitetura em Camadas.','Autenticação JWT com Spring Security e controle de acesso por perfis (RBAC).','Regras de negócio cobertas com JUnit 5 e Mockito e API documentada com Swagger/OpenAPI.'],
-             en:['Java 21 and Spring Boot backend with a Layered Architecture.','JWT authentication with Spring Security and role-based access control (RBAC).','Business rules covered with JUnit 5 and Mockito and an API documented with Swagger/OpenAPI.']},
-      tech:['Java 21','Spring Boot','Spring Security','JWT','React','JUnit 5'] }
+    { name:'Delivery Açaí Web', repo:'delivery-acai-web', kind:{pt:'web · e-commerce',en:'web · e-commerce'},
+      desc:{pt:'Aplicação web mobile-first de cardápio digital e realização de pedidos para delivery de açaí e polpas, com cálculo em tempo real e fluxo de pagamento PIX.',en:'Mobile-first web application for digital menu and order management for an açaí delivery, featuring real-time pricing and PIX payment.'},
+      flow:['React + Vite',{pt:'Montagem de Copos',en:'Cup Builder'},{pt:'Cálculo Dinâmico',en:'Dynamic Pricing'},{pt:'Comprovante PIX',en:'PIX Receipt'},'WhatsApp Link'],
+      items:{pt:['Interface moderna e responsiva construída em React com TypeScript e Vite.','Cálculo determinístico em tempo real de adicionais, polpas e frete por região.','Integração direta com WhatsApp para envio do pedido estruturado e comprovante de pagamento.'],
+             en:['Modern, responsive interface built with React, TypeScript and Vite.','Deterministic real-time calculation of add-ons, fruit pulps and regional delivery fees.','Direct WhatsApp integration to dispatch structured orders and payment receipts.']},
+      tech:['React','TypeScript','Vite','CSS3'] },
+    { name:'Prompts Manager', repo:'Prompts-Manager', kind:{pt:'web app · IA',en:'web app · AI'},
+      desc:{pt:'Aplicação web intuitiva para gerenciamento, categorização e busca rápida de prompts para modelos de Inteligência Artificial.',en:'Intuitive web application to manage, categorize and quickly search AI prompts for maximum productivity.'},
+      flow:['HTML5 Semântico','CSS3 Grid','JavaScript Modular',{pt:'Busca & Filtros',en:'Search & Filters'},'LocalStorage'],
+      items:{pt:['Organização e catalogação de prompts por categorias e tags temáticas.','Filtro em tempo real com busca instantânea no navegador.','Armazenamento local persistente com LocalStorage sem dependência de backend.'],
+             en:['Organization and cataloging of prompts by categories and thematic tags.','Real-time filtering with instant in-browser search.','Persistent client-side storage with LocalStorage without backend dependencies.']},
+      tech:['HTML5','CSS3','JavaScript'] },
+    { name:'Happy Web', repo:'Happy_Web', kind:{pt:'web · responsivo',en:'web · responsive'},
+      desc:{pt:'Plataforma web para catálogo e agendamento de visitas a orfanatos, implementada com base no design Figma com mapas interativos e Bootstrap 5.',en:'Web platform for orphanage discovery and visit scheduling, built from Figma specifications with interactive maps and Bootstrap 5.'},
+      flow:['Figma Tokens','HTML5 Semântico','Bootstrap 5','Leaflet Maps','WhatsApp Contact'],
+      items:{pt:['Implementação fiel do design system do Figma com tipografia Nunito e paleta de cores acessível.','Mapas interativos com Leaflet para localização e rotas de visitação.','Formulário completo de agendamento e cadastro com validação de campos.'],
+             en:['Faithful implementation of Figma design tokens with Nunito typography and accessible color palette.','Interactive maps powered by Leaflet for location and visit routes.','Complete scheduling and registration form with input validation.']},
+      tech:['HTML5','CSS3','Bootstrap 5','JavaScript','Leaflet'] }
   ];
   const TIMELINE = [
-    { work:true, now:true, role:{pt:'Engenheiro de Software Júnior',en:'Junior Software Engineer'}, org:'Itaú Unibanco', period:{pt:'out 2026 — hoje',en:'Oct 2026 — now'},
-      items:{pt:['Desenvolvo e mantenho microsserviços e APIs REST em Java 21 com Spring Boot, aplicando Arquitetura Hexagonal, Clean Code e SOLID.','Integro serviços de forma assíncrona com Apache Kafka e Amazon SQS, tratando idempotência, retentativas e dead-letter queues.','Provisiono e evoluo infraestrutura na AWS (ECS Fargate, Lambda, RDS, DynamoDB, S3) como código com Terraform.','Automatizo build, testes e deploy em pipelines de CI/CD, com análise de qualidade e cobertura (JaCoCo, SonarQube) a cada Pull Request.','Monitoro os serviços em produção com Datadog (APM, logs, métricas e dashboards), configurando alertas e atuando na investigação de incidentes.','Garanto a qualidade com testes unitários e de integração (JUnit 5, Mockito, Testcontainers) e participo de code reviews e cerimônias ágeis.'],
-             en:['Build and maintain microservices and REST APIs in Java 21 with Spring Boot, applying Hexagonal Architecture, Clean Code and SOLID.','Integrate services asynchronously with Apache Kafka and Amazon SQS, handling idempotency, retries and dead-letter queues.','Provision and evolve AWS infrastructure (ECS Fargate, Lambda, RDS, DynamoDB, S3) as code with Terraform.','Automate build, test and deploy in CI/CD pipelines, with quality and coverage checks (JaCoCo, SonarQube) on every Pull Request.','Monitor production services with Datadog (APM, logs, metrics and dashboards), setting up alerts and investigating incidents.','Ensure quality with unit and integration tests (JUnit 5, Mockito, Testcontainers) and take part in code reviews and agile ceremonies.']} },
-    { work:true, role:{pt:'Analista de QA Júnior',en:'Junior QA Analyst'}, org:'NTT DATA Europe & Latam', period:{pt:'nov 2024 — out 2026',en:'Nov 2024 — Oct 2026'},
-      items:{pt:['Projetei do zero um framework de automação para SAP com arquitetura modular, reduzindo em ~40% o esforço de criação de novos testes.','Desenvolvi testes automatizados de APIs REST em Java, validando contratos, autenticação e regras de negócio dos serviços backend.','Migrei o framework de Python para JavaScript, aumentando a aderência à stack do time e reduzindo o custo de manutenção.','Otimizei pipelines de CI/CD com GitHub Actions, executando os testes a cada Pull Request.','Liderei revisões de código e aprovação de PRs junto ao Tech Lead, além de documentação técnica e onboarding.'],
-             en:['Designed from scratch a modular automation framework for SAP, cutting the effort to create new tests by ~40%.','Built automated REST API tests in Java, validating contracts, authentication and business rules of backend services.','Migrated the framework from Python to JavaScript, aligning it with the team’s stack and lowering maintenance cost.','Optimized CI/CD pipelines with GitHub Actions, running tests on every Pull Request.','Led code reviews and PR approvals with the Tech Lead, plus technical documentation and onboarding.']} },
-    { work:true, role:{pt:'Desenvolvedor Full Stack Júnior',en:'Junior Full Stack Developer'}, org:'FKL Service Tecnologia', period:{pt:'set 2024 — nov 2024',en:'Sep 2024 — Nov 2024'},
-      items:{pt:['Desenvolvi aplicações backend e frontend com Node.js, TypeScript e React, reduzindo em ~15% o tempo de tarefas logísticas.','Otimizei consultas SQL e corrigi falhas críticas em produção, reduzindo em ~25% os chamados de suporte.','Integrei APIs REST entre frontend e backend, garantindo consistência no fluxo de dados.'],
-             en:['Built backend and frontend applications with Node.js, TypeScript and React, cutting logistics task time by ~15%.','Optimized SQL queries and fixed critical production failures, reducing support tickets by ~25%.','Integrated REST APIs between frontend and backend, keeping the data flow consistent.']} },
-    { work:true, role:{pt:'Analista de Infra Services',en:'Infrastructure Services Analyst'}, org:'TOTVS Paulista', period:{pt:'ago 2023 — ago 2024',en:'Aug 2023 — Aug 2024'},
-      items:{pt:['Sustentei ambientes corporativos de servidores e bancos de dados, mantendo SLA acima de 95%.','Ajustei o monitoramento no Zabbix, reduzindo em ~20% os alertas falsos e acelerando a resposta a incidentes.'],
-             en:['Supported corporate server and database environments, keeping SLA above 95%.','Tuned Zabbix monitoring, cutting false alerts by ~20% and speeding up incident response.']} },
-    { work:false, role:{pt:'Tecnólogo em Análise e Desenvolvimento de Sistemas',en:'Associate Degree in Systems Analysis and Development'}, org:'FACENS · Faculdade de Engenharia de Sorocaba', period:{pt:'2022 — 2024',en:'2022 — 2024'},
-      items:{pt:['Estrutura de Dados, POO, Banco de Dados, Engenharia de Software, Arquitetura de Sistemas, Java e Testes de Software.'],
-             en:['Data Structures, OOP, Databases, Software Engineering, Systems Architecture, Java and Software Testing.']} }
+    { work:true, now:true, role:{pt:'Estagiário de TI',en:'IT Intern'}, org:'Ministério da Gestão e Inovação em Serviços Públicos (MGI)', period:{pt:'2025 — atual',en:'2025 — present'},
+      items:{pt:['Curadoria e manutenção da base de conhecimento de chatbot institucional com IA, garantindo respostas precisas e livres de alucinações.','Realização de testes de qualidade (QA) em modelos de linguagem e fluxos conversacionais.','Suporte técnico de segundo nível à equipe de atendimento para chamados relacionados a APIs públicas governamentais.','Elaboração e atualização de documentação técnica de APIs e procedimentos operacionais.'],
+             en:['Curated and maintained the knowledge base for an institutional AI chatbot, ensuring accurate and hallucination-free answers.','Executed QA testing on language models and conversational flows.','Provided tier-2 technical support for queries related to government public APIs.','Authored and standardized technical documentation for REST APIs and internal workflows.']} },
+    { work:true, role:{pt:'Jovem Aprendiz',en:'Operations Apprentice'}, org:'Elevadores OTIS', period:{pt:'mar 2024 — mai 2025',en:'Mar 2024 — May 2025'},
+      items:{pt:['Gestão e controle operacional de estoques e conferência de materiais.','Organização e expedição de itens críticos para atendimento a chamados técnicos.','Trabalho em equipe com foco em pontualidade, precisão de registros e processos de qualidade.'],
+             en:['Operational inventory management and physical materials auditing.','Organization and dispatch of critical components for technical service calls.','Collaborated in multidisciplinary teams with focus on punctuality and process quality.']} },
+    { work:false, role:{pt:'Tecnólogo em Análise e Desenvolvimento de Sistemas',en:'Associate Degree in Systems Analysis and Development'}, org:'Universidade Católica de Brasília (UCB)', period:{pt:'ago 2024 — dez 2026 (Previsão)',en:'Aug 2024 — Dec 2026 (Expected)'},
+      items:{pt:['Estruturas de Dados, Programação Orientada a Objetos (Java/Python), Banco de Dados (SQL), Engenharia de Software e Arquitetura Web.'],
+             en:['Data Structures, Object-Oriented Programming (Java/Python), Databases (SQL), Software Engineering and Web Architecture.']} }
   ];
   // ticker fallback while GitHub loads (or if it fails); replaced by recently pushed repos
-  const COMMITS = ['feat(lista-ai): itens gerados com Spring AI','feat(nextmove): API Gateway + Eureka','feat(fighthub): RBAC com Spring Security','test: integração com Testcontainers','chore(ci): testes a cada PR no GitHub Actions','feat(events): consumidores Kafka','feat(queue): eventos assíncronos com RabbitMQ','refactor: arquitetura hexagonal','docs: contratos com OpenAPI','perf(db): consultas SQL otimizadas'];
+  const COMMITS = [
+    'feat(acai-web): montagem de copo interativa',
+    'feat(prompts): busca instantanea de prompts',
+    'feat(happy): mapa interativo com leaflet',
+    'feat(acai-web): fluxo de comprovante pix',
+    'docs: documentacao de api governamental',
+    'feat(prompts): persistencia em localstorage',
+    'refactor: acessibilidade e design responsivo',
+    'chore: integracao continua com github actions'
+  ];
 
 
   let lang = store.get('pf-lang') === 'en' ? 'en' : 'pt';
