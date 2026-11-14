@@ -39,8 +39,8 @@ const orgs = TIMELINE.map(t => t.org).join(' ');
 if (!orgs.includes('Ministério da Gestão') && !orgs.includes('MGI')) {
   throw new Error('Experiência no MGI não encontrada em TIMELINE');
 }
-if (!orgs.includes('OTIS')) {
-  throw new Error('Experiência na OTIS não encontrada em TIMELINE');
+if (orgs.includes('OTIS')) {
+  throw new Error('Experiência na OTIS não deve estar presente em TIMELINE');
 }
 if (!orgs.includes('Católica de Brasília') && !orgs.includes('UCB')) {
   throw new Error('Formação na UCB não encontrada em TIMELINE');
