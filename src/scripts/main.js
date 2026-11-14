@@ -65,12 +65,12 @@ import { loadGitHub } from './github.js';
     { name:{pt:'Front-end & Web',en:'Front-end & Web'}, desc:{pt:'Interfaces modernas, responsivas e alinhadas ao design.',en:'Modern, responsive interfaces faithful to design specifications.'},
       items:['HTML5','CSS3','JavaScript','React','Vite','Bootstrap 5','Leaflet'] },
     { name:{pt:'Banco de Dados',en:'Databases'}, desc:{pt:'Modelagem relacional, consultas SQL e serviços em nuvem.',en:'Relational modeling, SQL queries and cloud database services.'},
-      items:['PostgreSQL','Supabase','MySQL','Modelagem Relacional','Consultas SQL'] },
+      items:{pt:['PostgreSQL','Supabase','MySQL','Modelagem Relacional','Consultas SQL'],en:['PostgreSQL','Supabase','MySQL','Relational Modeling','SQL Queries']} },
     { name:{pt:'Práticas & Ferramentas',en:'Practices & Tools'}, desc:{pt:'Controle de versão, testes e metodologias ágeis.',en:'Version control, testing and agile methodologies.'},
-      items:['Git','GitHub','VS Code','Linux (Ubuntu)','Vercel','Scrum','Kanban','Documentação Técnica'] }
+      items:{pt:['Git','GitHub','VS Code','Linux (Ubuntu)','Vercel','Scrum','Kanban','Documentação Técnica'],en:['Git','GitHub','VS Code','Linux (Ubuntu)','Vercel','Scrum','Kanban','Technical Documentation']} }
   ];
   const PROJECTS = [
-    { name:'Delivery Açaí Web', repo:'delivery-acai-web', kind:{pt:'web · e-commerce',en:'web · e-commerce'},
+    { name:'Delivery Açaí Web', repo:'delivery-acai-web', live:'https://delivery-acai-web.vercel.app', kind:{pt:'web · e-commerce',en:'web · e-commerce'},
       desc:{pt:'Aplicação web mobile-first de cardápio digital e realização de pedidos para delivery de açaí e polpas, com cálculo em tempo real e fluxo de pagamento PIX.',en:'Mobile-first web application for digital menu and order management for an açaí delivery, featuring real-time pricing and PIX payment.'},
       flow:['React + Vite',{pt:'Montagem de Copos',en:'Cup Builder'},{pt:'Cálculo Dinâmico',en:'Dynamic Pricing'},{pt:'Comprovante PIX',en:'PIX Receipt'},'WhatsApp Link'],
       items:{pt:['Interface moderna e responsiva construída em React com TypeScript e Vite.','Cálculo determinístico em tempo real de adicionais, polpas e frete por região.','Integração direta com WhatsApp para envio do pedido estruturado e comprovante de pagamento.'],
@@ -78,13 +78,13 @@ import { loadGitHub } from './github.js';
       tech:['React','TypeScript','Vite','CSS3'] },
     { name:'Prompts Manager', repo:'Prompts-Manager', kind:{pt:'web app · IA',en:'web app · AI'},
       desc:{pt:'Aplicação web intuitiva para gerenciamento, categorização e busca rápida de prompts para modelos de Inteligência Artificial.',en:'Intuitive web application to manage, categorize and quickly search AI prompts for maximum productivity.'},
-      flow:['HTML5 Semântico','CSS3 Grid','JavaScript Modular',{pt:'Busca & Filtros',en:'Search & Filters'},'LocalStorage'],
+      flow:[{pt:'HTML5 Semântico',en:'Semantic HTML5'},'CSS3 Grid','JavaScript Modular',{pt:'Busca & Filtros',en:'Search & Filters'},'LocalStorage'],
       items:{pt:['Organização e catalogação de prompts por categorias e tags temáticas.','Filtro em tempo real com busca instantânea no navegador.','Armazenamento local persistente com LocalStorage sem dependência de backend.'],
              en:['Organization and cataloging of prompts by categories and thematic tags.','Real-time filtering with instant in-browser search.','Persistent client-side storage with LocalStorage without backend dependencies.']},
       tech:['HTML5','CSS3','JavaScript'] },
     { name:'Happy Web', repo:'Happy_Web', kind:{pt:'web · responsivo',en:'web · responsive'},
       desc:{pt:'Plataforma web para catálogo e agendamento de visitas a orfanatos, implementada com base no design Figma com mapas interativos e Bootstrap 5.',en:'Web platform for orphanage discovery and visit scheduling, built from Figma specifications with interactive maps and Bootstrap 5.'},
-      flow:['Figma Tokens','HTML5 Semântico','Bootstrap 5','Leaflet Maps','WhatsApp Contact'],
+      flow:['Figma Tokens',{pt:'HTML5 Semântico',en:'Semantic HTML5'},'Bootstrap 5','Leaflet Maps','WhatsApp Contact'],
       items:{pt:['Implementação fiel do design system do Figma com tipografia Nunito e paleta de cores acessível.','Mapas interativos com Leaflet para localização e rotas de visitação.','Formulário completo de agendamento e cadastro com validação de campos.'],
              en:['Faithful implementation of Figma design tokens with Nunito typography and accessible color palette.','Interactive maps powered by Leaflet for location and visit routes.','Complete scheduling and registration form with input validation.']},
       tech:['HTML5','CSS3','Bootstrap 5','JavaScript','Leaflet'] }
@@ -165,14 +165,14 @@ import { loadGitHub } from './github.js';
     d.innerHTML = `
       <span class="pstatus">${v(p.kind)}</span>
       <h3>${v(p.name)}</h3>
-      <p>${r?.desc && lang === 'pt' ? esc(r.desc) : p.desc[lang]}</p>
+      <p>${esc(p.desc[lang] || r?.desc || '')}</p>
       <p class="sublabel">${t('proj.arch')}</p>
       <div class="flow">${p.flow.map(s => `<span>${v(s)}</span>`).join('<i>→</i>')}</div>
       <p class="sublabel">${t('proj.res')}</p>
       <ul class="phl">${p.items[lang].map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="chips">${p.tech.map(s => `<span>${s}</span>`).join('')}</div>
       ${meta.length ? `<p class="gmeta">${meta.map(esc).join(' · ')}</p>` : ''}
-      <div class="plinks"><a class="btn g sm" href="${esc(r?.url || `https://github.com/${GH_USER}/${p.repo}`)}" target="_blank" rel="noopener">${t('proj.code')} ↗</a>${p.ui ? `<a class="btn g sm" href="${esc(ui?.url || `https://github.com/${GH_USER}/${p.ui}`)}" target="_blank" rel="noopener">${t('proj.ui')} ↗</a>` : ''}${r?.homepage ? `<a class="btn g sm" href="${esc(r.homepage)}" target="_blank" rel="noopener">${t('proj.live')} ↗</a>` : ''}</div>`;
+      <div class="plinks"><a class="btn g sm" href="${esc(r?.url || `https://github.com/${GH_USER}/${p.repo}`)}" target="_blank" rel="noopener">${t('proj.code')} ↗</a>${p.ui ? `<a class="btn g sm" href="${esc(ui?.url || `https://github.com/${GH_USER}/${p.ui}`)}" target="_blank" rel="noopener">${t('proj.ui')} ↗</a>` : ''}${(p.live || r?.homepage) ? `<a class="btn g sm" href="${esc(p.live || r?.homepage)}" target="_blank" rel="noopener">${t('proj.live')} ↗</a>` : ''}</div>`;
     if (animate && !reduce) { d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap'); }
     tabs.querySelectorAll('.ptab').forEach((b, i) => {
       b.addEventListener('click', () => { if (i === curProj) return; curProj = i; renderProjects(true); document.getElementById(`pt-${i}`).focus(); FX.pulse(); });
@@ -209,6 +209,7 @@ import { loadGitHub } from './github.js';
   }
   function applyLang() {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = lang === 'pt' ? 'Páblio Sousa · Desenvolvedor de Software' : 'Páblio Sousa · Software Developer';
     document.querySelectorAll('[data-t]').forEach(el => { const s = t(el.dataset.t); if (typeof s === 'string') el.textContent = s; });
     document.querySelectorAll('[data-th]').forEach(el => el.innerHTML = t(el.dataset.th));
     document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
