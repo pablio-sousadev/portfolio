@@ -19,7 +19,7 @@ import { loadGitHub } from './github.js';
       'hero.lead':'Estudante de Análise e Desenvolvimento de Sistemas na UCB e Estagiário de TI no Ministério da Gestão e Inovação (MGI). Focado em desenvolvimento backend, integrações com APIs e soluções práticas com IA.',
       'hero.cta2':'Ver projetos',
       'hs.years':'ano de vivência prática em TI & IA','hs.repos':'repositórios públicos no GitHub','hs.commits':'contribuições no último ano','hs.effort':'foco em código limpo, testes e usabilidade',
-      'cm.stack':'backend, web e IA','cm.proj':'3 projetos em destaque','cm.gh':n => n > 0 ? `sequência de ${n} ${n === 1 ? 'dia' : 'dias'}` : 'sincronizado com o GitHub','cm.traj':'experiência + formação','cm.contact':'aguardando seu contato',
+      'cm.stack':'backend, web e IA','cm.proj':'4 projetos em destaque','cm.gh':n => n > 0 ? `sequência de ${n} ${n === 1 ? 'dia' : 'dias'}` : 'sincronizado com o GitHub','cm.traj':'experiência + formação','cm.contact':'aguardando seu contato',
       'stack.title':'Com o que eu trabalho','stack.lead':'Desenvolvimento de software focado em APIs, dados e soluções web, integrando IA generativa e boas práticas.',
       'proj.title':'Coisas que eu construí',
       'proj.arch':'arquitetura','proj.res':'destaques','proj.code':'Código do projeto','proj.ui':'Interface web','proj.live':'Ver ao vivo',
@@ -42,7 +42,7 @@ import { loadGitHub } from './github.js';
       'hero.lead':'Systems Analysis student at UCB and IT Intern at the Ministry of Management and Innovation (MGI). Focused on backend development, API integrations and practical AI solutions.',
       'hero.cta2':'See projects',
       'hs.years':'year of hands-on IT & AI experience','hs.repos':'public repositories on GitHub','hs.commits':'contributions in the last year','hs.effort':'focus on clean code, testing and usability',
-      'cm.stack':'backend, web and AI','cm.proj':'3 featured projects','cm.gh':n => n > 0 ? `${n}-day streak` : 'synced with GitHub','cm.traj':'experience + education','cm.contact':'waiting for your message',
+      'cm.stack':'backend, web and AI','cm.proj':'4 featured projects','cm.gh':n => n > 0 ? `${n}-day streak` : 'synced with GitHub','cm.traj':'experience + education','cm.contact':'waiting for your message',
       'stack.title':'What I work with','stack.lead':'Software development focused on APIs, data and web solutions, combining generative AI and engineering best practices.',
       'proj.title':'Things I’ve built',
       'proj.arch':'architecture','proj.res':'highlights','proj.code':'Project code','proj.ui':'Web interface','proj.live':'Live demo',
@@ -65,9 +65,9 @@ import { loadGitHub } from './github.js';
     { name:{pt:'Front-end & Web',en:'Front-end & Web'}, desc:{pt:'Interfaces modernas, responsivas e alinhadas ao design.',en:'Modern, responsive interfaces faithful to design specifications.'},
       items:['HTML5','CSS3','JavaScript','React','Vite','Bootstrap 5','Leaflet'] },
     { name:{pt:'Banco de Dados',en:'Databases'}, desc:{pt:'Modelagem relacional, consultas SQL e serviços em nuvem.',en:'Relational modeling, SQL queries and cloud database services.'},
-      items:{pt:['PostgreSQL','Supabase','MySQL','Modelagem Relacional','Consultas SQL'],en:['PostgreSQL','Supabase','MySQL','Relational Modeling','SQL Queries']} },
+      items:{pt:['PostgreSQL','Supabase','MySQL','DynamoDB','Modelagem Relacional','Consultas SQL'],en:['PostgreSQL','Supabase','MySQL','DynamoDB','Relational Modeling','SQL Queries']} },
     { name:{pt:'Práticas & Ferramentas',en:'Practices & Tools'}, desc:{pt:'Controle de versão, testes e metodologias ágeis.',en:'Version control, testing and agile methodologies.'},
-      items:{pt:['Git','GitHub','VS Code','Linux (Ubuntu)','Vercel','Scrum','Kanban','Documentação Técnica'],en:['Git','GitHub','VS Code','Linux (Ubuntu)','Vercel','Scrum','Kanban','Technical Documentation']} }
+      items:{pt:['Git','GitHub','VS Code','Linux (Ubuntu)','AWS (S3/Lambda)','Vercel','Scrum','Kanban','Documentação Técnica'],en:['Git','GitHub','VS Code','Linux (Ubuntu)','AWS (S3/Lambda)','Vercel','Scrum','Kanban','Technical Documentation']} }
   ];
   const PROJECTS = [
     { name:'Delivery Açaí Web', repo:'delivery-acai-web', live:'https://delivery-acai-web.vercel.app', kind:{pt:'web · e-commerce',en:'web · e-commerce'},
@@ -76,6 +76,12 @@ import { loadGitHub } from './github.js';
       items:{pt:['Interface moderna e responsiva construída em React com TypeScript e Vite.','Cálculo determinístico em tempo real de adicionais, polpas e frete por região.','Integração direta com WhatsApp para envio do pedido estruturado e comprovante de pagamento.'],
              en:['Modern, responsive interface built with React, TypeScript and Vite.','Deterministic real-time calculation of add-ons, fruit pulps and regional delivery fees.','Direct WhatsApp integration to dispatch structured orders and payment receipts.']},
       tech:['React','TypeScript','Vite','CSS3'] },
+    { name:'Pixel Dominó AWS', repo:'pixel-domino-aws', live:'http://pixel-domino-pablio-aws.s3-website.us-east-2.amazonaws.com', kind:{pt:'multiplayer · serverless aws',en:'multiplayer · aws serverless'},
+      desc:{pt:'Dominó multiplayer em tempo real com estética retrô em Pixel Art e arquitetura 100% Serverless na AWS, projetado para alta escalabilidade, baixa latência e custo zero.',en:'Real-time multiplayer domino game with retro Pixel Art styling and 100% Serverless architecture on AWS, engineered for high scalability, low latency and zero cost.'},
+      flow:['Pixel Art UI','Amazon S3','API Gateway WebSocket','AWS Lambda (Python)','DynamoDB + TTL'],
+      items:{pt:['Arquitetura 100% Serverless no AWS Free Tier via API Gateway WebSocket (wss://) para conexões bidirecionais de baixa latência.','Lógica de salas, matchmaking e estados de jogo em AWS Lambda (Python 3.12) e DynamoDB (Single-Table Design com TTL automático).','Interface imersiva em Pixel Art com sistema de emotes animados, partidas individuais ou 2x2, robôs IA para assentos vagos e fallback local.'],
+             en:['100% Serverless architecture on AWS Free Tier using API Gateway WebSocket (wss://) for low-latency bidirectional connections.','Room management, matchmaking and match states powered by AWS Lambda (Python 3.12) and DynamoDB (Single-Table Design with TTL).','Immersive Pixel Art interface with animated emotes, 2v2 or individual matches, smart AI bots for empty seats, and local fallback.']},
+      tech:['AWS Lambda','DynamoDB','API Gateway','WebSocket','Python','Pixel Art','JavaScript'] },
     { name:'Prompts Manager', repo:'Prompts-Manager', kind:{pt:'web app · IA',en:'web app · AI'},
       desc:{pt:'Aplicação web intuitiva para gerenciamento, categorização e busca rápida de prompts para modelos de Inteligência Artificial.',en:'Intuitive web application to manage, categorize and quickly search AI prompts for maximum productivity.'},
       flow:[{pt:'HTML5 Semântico',en:'Semantic HTML5'},'CSS3 Grid','JavaScript Modular',{pt:'Busca & Filtros',en:'Search & Filters'},'LocalStorage'],
@@ -100,7 +106,9 @@ import { loadGitHub } from './github.js';
   // ticker fallback while GitHub loads (or if it fails); replaced by recently pushed repos
   const COMMITS = [
     'feat(acai-web): montagem de copo interativa',
+    'feat(pixel-domino): multiplayer em tempo real com websocket',
     'feat(prompts): busca instantanea de prompts',
+    'feat(pixel-domino): arquitetura serverless na aws',
     'feat(happy): mapa interativo com leaflet',
     'feat(acai-web): fluxo de comprovante pix',
     'docs: documentacao de api governamental',
