@@ -15,8 +15,8 @@ const projMatch = content.match(/const PROJECTS = (\[[\s\S]*?\]);\s*const TIMELI
 if (!projMatch) throw new Error('PROJECTS não encontrado');
 const PROJECTS = new Function(`return ${projMatch[1]};`)();
 
-if (PROJECTS.length !== 4) {
-  throw new Error(`Esperado 4 projetos, encontrado ${PROJECTS.length}`);
+if (PROJECTS.length !== 5) {
+  throw new Error(`Esperado 5 projetos, encontrado ${PROJECTS.length}`);
 }
 
 const projRepos = PROJECTS.map(p => p.repo);
@@ -25,6 +25,9 @@ if (!projRepos.includes('delivery-acai-web') && !projRepos.includes('delivery-ac
 }
 if (!projRepos.includes('pixel-domino-aws')) {
   throw new Error('Projeto pixel-domino-aws não encontrado em PROJECTS');
+}
+if (!projRepos.includes('tropical-fit-web')) {
+  throw new Error('Projeto tropical-fit-web não encontrado em PROJECTS');
 }
 if (!projRepos.includes('Prompts-Manager')) {
   throw new Error('Projeto Prompts-Manager não encontrado em PROJECTS');
